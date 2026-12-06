@@ -1,0 +1,25 @@
+---
+/**
+ * Sub-heading inside a home section (e.g. 자격증 / 언어 / 교육 이수): an accent-tinted
+ * label with an icon, so groups read as headings rather than as more list items.
+ * An optional `meta` slot sits at the right end (e.g. "11개 과정 · 336시간").
+ */
+interface Props {
+  icon: 'cert' | 'language' | 'training' | 'paper' | 'award';
+}
+const { icon } = Astro.props;
+const ICONS = {
+  cert: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9h6M7 13h4"/><circle cx="16.5" cy="13.5" r="2"/><path d="m15.5 15.3-.8 3.7 1.8-1 1.8 1-.8-3.7"/>',
+  language: '<path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/>',
+  training: '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+  paper: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+  award: '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
+};
+---
+<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+  <h3 class="inline-flex items-center gap-1.5 rounded-md bg-accent-500/10 px-2.5 py-1 text-xs font-semibold tracking-wide text-accent-700 dark:bg-accent-500/15 dark:text-accent-300">
+    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS[icon]} />
+    <slot />
+  </h3>
+  <slot name="meta" />
+</div>

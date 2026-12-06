@@ -47,13 +47,6 @@ const resumeEn = {
     'Earlier work spans ' +
     '<strong class="text-zinc-900 dark:text-zinc-100">cloud-native infrastructure (Docker, Kubernetes)</strong>, machine learning, and an IEEE paper and patent in applied security.',
 
-  now: [
-    { title: 'Agent tool-execution control', text: 'Extending the guardrail from inspecting words to inspecting actions — policy enforcement for AI agents’ tool calls and MCP servers (OWASP LLM06).' },
-    { title: 'Red-teaming my own guardrail', text: 'An automated Korean jailbreak and prompt-injection generator, plus re-measurement on a held-out set written by someone else.' },
-    { title: 'LLM-assisted vulnerability triage, on-prem', text: 'Testing a local LLM on scanner findings and code review against the current knowledge-base baseline — measured, with no data leaving the institution.' },
-    { title: 'Offensive fundamentals', text: 'Web exploitation labs, malware analysis and reverse engineering, and IDS rule writing — turning defenses I build into attacks I can test.' },
-  ],
-
   experience: [
     {
       period: '2020 — Present',
@@ -275,13 +268,6 @@ const resumeKo: typeof resumeEn = {
     '<strong class="text-zinc-900 dark:text-zinc-100">약 USD 130M</strong> 규모 차세대 정보시스템 구축의 핵심 실무를 맡았습니다. ' +
     '그 이전에는 ' +
     '<strong class="text-zinc-900 dark:text-zinc-100">클라우드 네이티브 인프라(Docker, Kubernetes)</strong>, 머신러닝, 그리고 응용 보안 분야 IEEE 논문·특허 경험이 있습니다.',
-
-  now: [
-    { title: 'AI 에이전트 도구 실행 통제', text: '질의·응답 검사에서 행동 검사로 — AI 에이전트의 도구 호출과 MCP 서버에 정책을 적용하도록 가드레일을 확장합니다(OWASP LLM06).' },
-    { title: '내 가드레일을 직접 공격하기', text: '한국어 탈옥·프롬프트 인젝션 자동 생성기를 만들고, 규칙 작성에 관여하지 않은 제3자의 시험지로 다시 측정합니다.' },
-    { title: '로컬 LLM 기반 취약점 트리아지', text: '점검 결과와 코드 리뷰에 기관 내부 LLM을 적용해 지식베이스 기반 방식과 비교 측정합니다. 데이터는 기관 밖으로 나가지 않습니다.' },
-    { title: '공격 보안 기본기', text: '웹 익스플로잇 실습, 악성코드 분석·리버싱, 탐지 룰 작성 — 만든 방어를 직접 공격해 볼 수 있도록.' },
-  ],
 
   experience: [
     {

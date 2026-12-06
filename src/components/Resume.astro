@@ -9,6 +9,7 @@
 import { getCollection } from 'astro:content';
 import ProjectCard from './ProjectCard.astro';
 import SectionTitle from './SectionTitle.astro';
+import SubLabel from './SubLabel.astro';
 import SectionRail from './SectionRail.astro';
 import { getHomeSections } from '../lib/homeSections';
 import { site, links, resume, avatar } from '../config';
@@ -208,23 +209,6 @@ const bullets =
   </ol>
 </section>
 
-<!-- Now building -->
-{
-  r.now && r.now.length > 0 && (
-    <section id="now" tabindex="-1" aria-labelledby="h-now" class:list={["mt-16", panel('now')]}>
-      <SectionTitle id="h-now" num={num('now')}>{t(lang, 'section.now')}</SectionTitle>
-      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
-        {r.now.map((n) => (
-          <li class="rounded-xl border border-dashed border-zinc-200 p-5 dark:border-zinc-800">
-            <h3 class="text-sm font-medium text-zinc-900 dark:text-zinc-100">{n.title}</h3>
-            <p class="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{n.text}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
 <!-- Recent writing -->
 {
   posts.length > 0 && (
@@ -277,9 +261,10 @@ const bullets =
 <!-- Credentials: certifications, training, languages -->
 <section id="credentials" tabindex="-1" aria-labelledby="h-credentials" class:list={["mt-16", panel('credentials')]}>
   <SectionTitle id="h-credentials" num={num('credentials')}>{t(lang, 'section.credentials')}</SectionTitle>
-  <div class="mt-8 grid gap-10 sm:grid-cols-2">
-    <div>
-      <h3 class="text-sm font-medium text-zinc-900 dark:text-zinc-100">{t(lang, 'section.certifications')}</h3>
+  <div class="mt-8 grid items-start gap-4 sm:grid-cols-2">
+    <div class="grid gap-4">
+      <div class="sub-card">
+      <SubLabel icon="cert">{t(lang, 'section.certifications')}</SubLabel>
       <ul class="mt-3 space-y-3">
         {
           r.certifications.map((c) => (
@@ -292,8 +277,10 @@ const bullets =
           ))
         }
       </ul>
+      </div>
 
-      <h3 class="mt-8 text-sm font-medium text-zinc-900 dark:text-zinc-100">{t(lang, 'section.languages')}</h3>
+      <div class="sub-card">
+      <SubLabel icon="language">{t(lang, 'section.languages')}</SubLabel>
       <dl class="mt-3 space-y-2">
         {
           r.languages.map((l) => (
@@ -309,17 +296,18 @@ const bullets =
           ))
         }
       </dl>
+      </div>
     </div>
 
     {
       training.length > 0 && (
-        <div>
-          <h3 class="flex flex-wrap items-baseline justify-between gap-x-3 text-sm font-medium text-zinc-900 dark:text-zinc-100">
+        <div class="sub-card">
+          <SubLabel icon="training">
             {t(lang, 'section.training')}
-            <span class="text-xs font-normal text-zinc-500 dark:text-zinc-400">
+            <span slot="meta" class="text-xs text-zinc-500 dark:text-zinc-400">
               {t(lang, 'training.total').replace('{n}', String(training.length)).replace('{h}', String(trainingHours))}
             </span>
-          </h3>
+          </SubLabel>
           <ul class="mt-3 space-y-3">
             {training.slice(0, 3).map((tr) => (
               <li>
@@ -358,7 +346,7 @@ const bullets =
   {
     publications.length > 0 && (
       <div>
-        <h3 class="text-sm font-medium text-zinc-900 dark:text-zinc-100">{t(lang, 'section.publications')}</h3>
+        <SubLabel icon="paper">{t(lang, 'section.publications')}</SubLabel>
         <ul class="mt-4 space-y-5">
           {publications.map((pub) => (
             <li>
@@ -383,7 +371,7 @@ const bullets =
   {
     r.honors.length > 0 && (
       <div>
-        <h3 class="text-sm font-medium text-zinc-900 dark:text-zinc-100">{t(lang, 'section.honors')}</h3>
+        <SubLabel icon="award">{t(lang, 'section.honors')}</SubLabel>
         <ul class="mt-4 space-y-4">
           {r.honors.map((h) => (
             <li class="text-sm text-zinc-700 dark:text-zinc-300">
@@ -468,6 +456,16 @@ const bullets =
 </section>
 
 <style>
+  /* Sub-groups inside a section (자격증 / 언어 / 교육 이수) sit on their own cards. */
+  .sub-card {
+    border-radius: 0.875rem;
+    border: 1px solid light-dark(var(--color-zinc-200), var(--color-zinc-800));
+    background: light-dark(#fff, var(--color-zinc-950));
+    padding: 1.125rem 1.25rem 1.25rem;
+  }
+  .sub-card > :global(div:first-child) + * {
+    margin-top: 0.875rem;
+  }
   /* Alternating tinted panels make section boundaries visible at a glance.
      Negative inline margins keep text aligned with the unpanelled sections. */
   .section-panel {
