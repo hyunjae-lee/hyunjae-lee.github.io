@@ -89,7 +89,7 @@ const content = {
       ['ECE Paris 정보시스템 교환학생', '2018 — 2019'],
     ],
     certs: ['정보처리기사 (2024)', 'OPIc 영어 AL — 최고 등급 (2025)', '영어 업무 능숙 · 스페인어·프랑스어 초급'],
-    training: ['로컬 LLM 구축 및 실무 적용 — 사이버안보훈련센터, 21시간 (2026)', '정보화사업 보안성 검토 — 사이버안보훈련센터, 7시간 (2026)', 'Network 보안 Essentials — 멀티캠퍼스, 34시간 (2026)', '외 8개 과정 (2021~2025 · 정보보호·네트워크·DB·DevOps 등, 총 336시간)'],
+    training: ['로컬 LLM 구축 및 실무 적용 — 사이버안보훈련센터, 21시간 (2026)', '정보화사업 보안성 검토 — 사이버안보훈련센터, 7시간 (2026)', 'Network 보안 Essentials — 멀티캠퍼스, 34시간 (2026)', '외 9개 과정 (2021~2025 · 정보보호·네트워크·DB·DevOps·클라우드 등)'],
     pubs: [
       'Recipient-Oriented Transaction for Preventing Double Spending Attacks in Private Blockchain — IEEE SECON 2018',
       '특허 KR 10-2018-0089040 — 이중지불 방지를 위한 수신자 중심 트랜잭션 검증 방법 및 장치',
@@ -149,7 +149,7 @@ const content = {
       ['Information Systems (Exchange), ECE Paris', '2018 — 2019'],
     ],
     certs: ['Engineer Information Processing (2024)', 'OPIc English AL — highest grade (2025)', 'Korean native · English professional · Spanish, French elementary'],
-    training: ['Local LLM Deployment & Application — CSTC, 21 hrs (2026)', 'Security Review of Public IT Projects — CSTC, 7 hrs (2026)', 'Network Security Essentials — Multicampus, 34 hrs (2026)', '+ 8 more courses since 2021 (security, networking, DB, DevOps) · 336 hrs total'],
+    training: ['Local LLM Deployment & Application — CSTC, 21 hrs (2026)', 'Security Review of Public IT Projects — CSTC, 7 hrs (2026)', 'Network Security Essentials — Multicampus, 34 hrs (2026)', '+ 9 more courses since 2021 (security, networking, DB, DevOps, cloud)'],
     pubs: [
       'Recipient-Oriented Transaction for Preventing Double Spending Attacks in Private Blockchain — IEEE SECON 2018',
       'Patent KR 10-2018-0089040 — Recipient-oriented transaction verification for preventing double spending',

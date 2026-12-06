@@ -180,7 +180,6 @@ const resumeEn = {
       date: 'Dec 2025',
       note: 'AL is the highest level awarded on OPIc · valid through Dec 2027',
     },
-    { name: 'Cloud Computing 101 (클라우드 컴퓨팅 기초)' },
   ],
 
   training: [
@@ -193,6 +192,7 @@ const resumeEn = {
     { name: 'DBMS Theory and Practice', issuer: 'Multicampus', date: 'Jul 2023', hours: '34 hrs' },
     { name: 'Practical SQL for Everyday Work', issuer: 'Multicampus', date: 'Feb 2023', hours: '35 hrs' },
     { name: 'Docker and Kubernetes for DevOps', issuer: 'Multicampus', date: 'Apr 2022', hours: '34 hrs' },
+    { name: 'Cloud Computing Basics (Cloud 101)', issuer: 'Coursera (LearnQuest)', date: 'Mar 2022' },
     { name: 'Java Web Project Workshop', issuer: 'Multicampus', date: 'Dec 2021', hours: '35 hrs' },
     { name: 'JSP & Servlet Programming', issuer: 'Multicampus', date: 'Feb 2021', hours: '34 hrs' },
   ],
@@ -384,7 +384,6 @@ const resumeKo: typeof resumeEn = {
       date: '2025.12',
       note: 'AL은 OPIc에서 부여하는 최고 등급 · 2027.12까지 유효',
     },
-    { name: 'Cloud Computing 101 (클라우드 컴퓨팅 기초)' },
   ],
 
   training: [
@@ -397,6 +396,7 @@ const resumeKo: typeof resumeEn = {
     { name: 'DBMS 이론과 실무 활용', issuer: '멀티캠퍼스', date: '2023.07', hours: '34시간' },
     { name: '업무에 바로 쓰는 SQL 활용실습', issuer: '멀티캠퍼스', date: '2023.02', hours: '35시간' },
     { name: 'DevOps를 위한 도커와 쿠버네티스', issuer: '멀티캠퍼스', date: '2022.04', hours: '34시간' },
+    { name: '클라우드 컴퓨팅 기초 (Cloud 101)', issuer: 'Coursera(LearnQuest)', date: '2022.03' },
     { name: '원샷! Java Project — 웹 역량 강화(실습)', issuer: '멀티캠퍼스', date: '2021.12', hours: '35시간' },
     { name: 'JSP & Servlet Programming', issuer: '멀티캠퍼스', date: '2021.02', hours: '34시간' },
   ],
