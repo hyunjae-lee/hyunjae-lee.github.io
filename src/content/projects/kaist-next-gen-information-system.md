@@ -1,6 +1,6 @@
 ---
 title: Next-Generation Integrated Information System
-description: A 3-year, ~USD 130M institution-wide program at KAIST — I analyzed and systematized the university's most rule-dense domain (curriculum, course registration, classes, graduation) from design through deployment. Recognized with a Special Commendation.
+description: A 3-year, ~USD 130M institution-wide program at KAIST — I analyzed and systematized the university's most rule-dense domain (curriculum, course registration, classes, graduation) from design through deployment. Recognized with a President’s Commendation.
 date: 2025-07-01
 tags: [Enterprise Systems, System Integration, Academic Affairs, Business Rules, Privacy, Access Control, Deployment]
 featured: true
@@ -101,4 +101,6 @@ registration, grades, and graduation reliable throughout the transition.
   degree conferrals**.
 - Built new **degree certificate / name / number issuance**, improving academic-record accuracy
   and administrative trust while easing the load on partner departments.
-- Recognized with a **Special Commendation from KAIST (2025)** for the build.
+- Recognized with the **KAIST President’s Commendation on the university’s 54th anniversary (Feb 2025)** for completing the build.
+
+![KAIST President’s Commendation plaque — for completing the Next-Generation Integrated Information System](/awards/kaist-nextgen-commendation-2025.webp)
