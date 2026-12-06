@@ -3,7 +3,7 @@
  *
  *   node diagrams/build.mjs
  *
- * Renders four fixed-size HTML canvases (KO/EN × architecture/sequence) with
+ * Renders fixed-size SVG canvases (KO/EN × architecture / weekly cycle / validation) with
  * headless Chrome, then writes an optimized PNG and a vector PDF for each into
  * `public/projects/`. The PNGs are what the project pages embed; the PDFs are
  * the print-quality companions.
@@ -15,8 +15,8 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 
-import { strings } from './strings.mjs';
-import { archHtml, seqHtml } from './templates.mjs';
+import * as cert from './cert.mjs';
+import * as safeweb from './safeweb.mjs';
 
 const CHROME = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -35,12 +35,20 @@ if (!CHROME) {
 const OUT = resolve('public/projects');
 const work = mkdtempSync(join(tmpdir(), 'diagrams-'));
 
+// Optional filter: `node diagrams/build.mjs weekly` renders only matching names.
+const only = process.argv[2];
 const targets = [
-  ['kaist-cert-automation-flow-ko', archHtml(strings.ko)],
-  ['kaist-cert-flow-sequence-ko', seqHtml(strings.ko)],
-  ['kaist-cert-automation-flow-en', archHtml(strings.en)],
-  ['kaist-cert-flow-sequence-en', seqHtml(strings.en)],
-];
+  ['kaist-cert-architecture-ko', cert.arch('ko')],
+  ['kaist-cert-architecture-en', cert.arch('en')],
+  ['kaist-cert-weekly-ko', cert.weekly('ko')],
+  ['kaist-cert-weekly-en', cert.weekly('en')],
+  ['kaist-cert-validation-ko', cert.valid('ko')],
+  ['kaist-cert-validation-en', cert.valid('en')],
+  ['safeweb-flow-ko', safeweb.flow('ko')],
+  ['safeweb-flow-en', safeweb.flow('en')],
+  ['safeweb-ai-boundary-ko', safeweb.ai('ko')],
+  ['safeweb-ai-boundary-en', safeweb.ai('en')],
+].filter(([name]) => !only || name.includes(only));
 
 const chrome = (args) =>
   execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', ...args], {

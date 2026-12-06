@@ -69,24 +69,31 @@ light-themed resume with the site chrome removed.
 
 ## Project diagrams
 
-The certificate-automation diagrams are generated, not hand-drawn — so the Korean and English
-versions never drift apart.
+Project diagrams are generated, not hand-drawn, so the Korean and English versions never drift apart.
 
 ```bash
-npm run diagrams
+npm run diagrams            # all diagrams
+node diagrams/build.mjs cert   # only names containing "cert"
 ```
 
-This renders four fixed-size HTML canvases with headless Chrome and writes an optimized PNG plus
-a vector PDF for each into `public/projects/`:
+Each diagram is one fixed-size SVG canvas rendered with headless Chrome into an optimized PNG plus a
+vector PDF in `public/projects/`.
 
-| File | Source |
+| File | Diagrams |
 | --- | --- |
-| [`diagrams/strings.mjs`](diagrams/strings.mjs) | all diagram copy, Korean and English side by side |
-| [`diagrams/templates.mjs`](diagrams/templates.mjs) | layout — box positions, connectors, colors |
+| [`diagrams/cert.mjs`](diagrams/cert.mjs) | SSL Manager: architecture, weekly cycle, HTTP-01 vs DNS-01 |
+| [`diagrams/safeweb.mjs`](diagrams/safeweb.mjs) | SafeWeb: request-to-closure flow, AI report-polishing boundary |
 | [`diagrams/build.mjs`](diagrams/build.mjs) | renders and optimizes the output |
 
-**Edit text in `strings.mjs` only.** Both languages share one layout, so changing copy on one side
-without the other is immediately visible. Requires Chrome installed locally.
+Copy for both languages sits side by side in the `T` object at the top of each module; layout is
+shared. Keep diagrams public-safe: no hostnames, IPs, counts, or names. Requires Chrome installed
+locally.
+
+## Resume PDFs
+
+`npm run resume` regenerates the one-page Korean and English PDFs in `public/resume/` from
+[`scripts/gen-resume.mjs`](scripts/gen-resume.mjs). The PDF copy is a condensed version of the resume
+in `src/config.ts` — update both, then re-run. The script fails if either PDF spills past one page.
 
 ## Social share image
 
