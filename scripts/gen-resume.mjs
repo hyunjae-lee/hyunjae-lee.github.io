@@ -55,8 +55,8 @@ const content = {
             points: [
               '<b>생성형 AI 가드레일 실증 연구 연구책임자</b>(3인, 연구 프로젝트 완료·기관 운영 미적용) — 송신 8·수신 6단계 검사, RAG 권한 통제, 카나리아 토큰. 평가셋 205문항과 배포 게이트로 공격 미탐 30%→0%, 정상 오차단 2.6%→0%, 검사당 6ms(GPU 없음). OWASP LLM Top 10 대응.',
               '<b>교내 웹 취약점 정기 점검</b> 운영 — 계획 대상 100% 점검, 상용 스캐너 공백은 nuclei 자체점검으로 해소, 취약 사이트 담당자 개별 조치 안내·재점검.',
-              '<b>인증서 자동화 체계</b> 설계·구축·운영 — 명령 한 줄 ACME 설치, 자가 업데이트 에이전트, 실제 서비스 중인 인증서 검증, 80번 포트를 열 수 없는 서버용 DNS-01 인증. 인증서 만료 0건.',
-              '셀프서비스 보안포털 설계, 악성 URL IoC 판정 기준 수립, KISA 가이드 기반 서버 보안 기준 47항목 자동 판정 설계, WAF 운영.',
+              '<b>인증서 자동화 SSL Manager</b> 구축·운영(학생과 공동 개발, 과기정통부 공모전 최우수상) — 명령 한 줄 ACME 설치, 자가 업데이트 에이전트, 실제 서비스 중인 인증서 검증, 80번 포트를 열 수 없는 서버용 DNS-01 인증. 인증서 만료 0건.',
+              '셀프서비스 보안포털 <b>SafeWeb</b> 개발·시범 운영, 악성 URL IoC 판정 기준 수립, KISA 가이드 기반 서버 보안 기준 47항목 자동 판정 설계, WAF 운영.',
             ],
           },
           {
@@ -69,7 +69,7 @@ const content = {
           {
             label: '정보개발팀 · 학사 시스템', period: '2020 — 2025.07',
             points: [
-              '약 USD 130M·3년 <b>차세대 통합정보시스템</b> 학사 모듈 핵심 실무 — 졸업요건 1,400건 이상 현행화, 전환기 졸업 2,000명 이상 무중단 처리(KAIST 특별표창).',
+              '약 USD 130M·3년 <b>차세대 통합정보시스템</b> 학사 모듈 핵심 실무 — 졸업요건 1,400건 이상 현행화, 전환기 졸업 2,000명 이상 무중단 처리(KAIST 총장 표창).',
               '학사 모듈 <b>보안·개인정보 보호</b> — 역할별 권한·접근통제 설계, 개인정보 암호화·마스킹, 개인정보 영향평가·접속기록 반영, 오픈 전 취약점 조치·시큐어코딩.',
             ],
           },
@@ -89,12 +89,12 @@ const content = {
       ['ECE Paris 정보시스템 교환학생', '2018 — 2019'],
     ],
     certs: ['정보처리기사 (2024)', 'OPIc 영어 AL — 최고 등급 (2025)', '영어 업무 능숙 · 스페인어·프랑스어 초급'],
-    training: ['로컬 LLM 구축 및 실무 적용 — 사이버안보훈련센터, 21시간 (2026)', '정보화사업 보안성 검토 — 사이버안보훈련센터, 7시간 (2026)'],
+    training: ['로컬 LLM 구축 및 실무 적용 — 사이버안보훈련센터, 21시간 (2026)', '정보화사업 보안성 검토 — 사이버안보훈련센터, 7시간 (2026)', 'Network 보안 Essentials — 멀티캠퍼스, 34시간 (2026)', '외 8개 과정 (2021~2025 · 정보보호·네트워크·DB·DevOps 등, 총 336시간)'],
     pubs: [
       'Recipient-Oriented Transaction for Preventing Double Spending Attacks in Private Blockchain — IEEE SECON 2018',
       '특허 KR 10-2018-0089040 — 이중지불 방지를 위한 수신자 중심 트랜잭션 검증 방법 및 장치',
     ],
-    honors: ['KAIST 특별표창 — 차세대 통합정보시스템 (2025)', 'SW 챌린지 동상 — 한국소프트웨어산업협회 (2019)', '다빈치 SW TECH-FAIR 우수상 — 중앙대 (2019)'],
+    honors: ['과기정통부 정보보호 아이디어 공모전 최우수상 — SSL Manager (2026)', 'KAIST 개교 54주년 총장 표창 — 차세대 통합정보시스템 (2025)', 'SW 챌린지 동상 — 한국소프트웨어산업협회 (2019)', '다빈치 SW TECH-FAIR 우수상 — 중앙대 (2019)'],
   },
   en: {
     file: 'hyunjae-lee-resume-en.pdf',
@@ -105,7 +105,7 @@ const content = {
     location: 'Daejeon, Korea',
     summary:
       'I work where AI security meets day-to-day security operations. As principal investigator I built and validated an <b>LLM guardrail gateway</b> aligned with Korea’s NIS N2SF framework, as a research project, and I run <b>web vulnerability assessment</b> and <b>certificate automation</b> across the university’s websites. Before that I led <b>100+ security reviews a year</b> with the NIS and MSIT, and played a key role in a ~USD 130M next-generation information-system program.',
-    h: { exp: 'Experience', skills: 'Skills', edu: 'Education', cert: 'Certifications · Languages', training: 'Training · Cyber Security Training Center', pub: 'Publications · Patent', honors: 'Honors' },
+    h: { exp: 'Experience', skills: 'Skills', edu: 'Education', cert: 'Certifications · Languages', training: 'Training (CSTC = Cyber Security Training Center)', pub: 'Publications · Patent', honors: 'Honors' },
     experience: [
       {
         org: 'KAIST', role: 'Engineer', period: '2020 — Present',
@@ -115,8 +115,8 @@ const content = {
             points: [
               '<b>Principal investigator, generative-AI guardrail research project</b> (team of 3; completed, not deployed to production): 8 outbound / 6 inbound inspection stages, RAG clearance control, canary tokens. A 205-prompt eval set with a CI gate took missed attacks 30%→0% and false blocks 2.6%→0% at 6 ms per check, no GPU. Mapped to OWASP LLM Top 10.',
               'Ran the <b>campus web vulnerability assessment</b>: 100% of mandated targets, scanner gaps closed with nuclei self-scans; individual remediation guidance and rescans for affected sites.',
-              'Designed, built, and operate <b>certificate automation</b>: one-command ACME installer, self-updating agent, verification of the certificate actually served, DNS-01 for servers that can’t open port 80. Zero certificate expiries.',
-              'Designed a self-service security portal, IoC triage criteria for malicious URLs, and 47 automated server-baseline checks from the KISA guide; operate the WAF.',
+              'Built and operate <b>SSL Manager</b> (co-built with a student; MSIT contest Grand Prize): one-command ACME install, self-updating agent, served-certificate checks, DNS-01 for closed servers. Zero expiries.',
+              'Building <b>SafeWeb</b>, a self-service security portal (pilot); IoC triage criteria; 47 automated KISA baseline checks; WAF operations.',
             ],
           },
           {
@@ -129,7 +129,7 @@ const content = {
           {
             label: 'Information Development Team · Academic Systems', period: '2020 — Jul 2025',
             points: [
-              'Core member of a ~USD 130M, 3-year <b>next-generation information system</b>: modernized 1,400+ graduation rules; 2,000+ graduations processed through the cutover without disruption (KAIST Special Commendation).',
+              'Core member of a ~USD 130M, 3-year <b>next-generation information system</b>: modernized 1,400+ graduation rules; 2,000+ graduations processed through the cutover without disruption (KAIST President’s Commendation).',
               'Built in <b>security and privacy</b>: role-based access control, encryption and masking of personal data, privacy-impact-assessment and access-logging requirements, pre-launch vulnerability fixes and secure coding.',
             ],
           },
@@ -149,12 +149,12 @@ const content = {
       ['Information Systems (Exchange), ECE Paris', '2018 — 2019'],
     ],
     certs: ['Engineer Information Processing (2024)', 'OPIc English AL — highest grade (2025)', 'Korean native · English professional · Spanish, French elementary'],
-    training: ['Local LLM Deployment & Application — 21 hrs (2026)', 'Security Review of Public IT Projects — 7 hrs (2026)'],
+    training: ['Local LLM Deployment & Application — CSTC, 21 hrs (2026)', 'Security Review of Public IT Projects — CSTC, 7 hrs (2026)', 'Network Security Essentials — Multicampus, 34 hrs (2026)', '+ 8 more courses since 2021 (security, networking, DB, DevOps) · 336 hrs total'],
     pubs: [
       'Recipient-Oriented Transaction for Preventing Double Spending Attacks in Private Blockchain — IEEE SECON 2018',
       'Patent KR 10-2018-0089040 — Recipient-oriented transaction verification for preventing double spending',
     ],
-    honors: ['KAIST Special Commendation — next-generation system (2025)', 'Bronze Prize, SW Challenge — KOSA (2019)', 'Excellence Award, DaVinci SW TECH-FAIR (2019)'],
+    honors: ['Grand Prize, MSIT Information Security Idea Contest — SSL Manager (2026)', 'KAIST President’s Commendation — next-gen system (2025)', 'Bronze Prize, SW Challenge — KOSA (2019)', 'Excellence Award, DaVinci SW TECH-FAIR (2019)'],
   },
 };
 
