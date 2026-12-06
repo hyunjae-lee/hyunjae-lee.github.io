@@ -127,7 +127,7 @@ const content = {
             ],
           },
           {
-            label: 'Information Technology Team · Academic Systems', period: '2020 — Jul 2025',
+            label: 'Information Development Team · Academic Systems', period: '2020 — Jul 2025',
             points: [
               'Core member of a ~USD 130M, 3-year <b>next-generation information system</b>: modernized 1,400+ graduation rules; 2,000+ graduations processed through the cutover without disruption (KAIST President’s Commendation).',
               'Built in <b>security and privacy</b>: role-based access control, encryption and masking of personal data, privacy-impact-assessment and access-logging requirements, pre-launch vulnerability fixes and secure coding.',

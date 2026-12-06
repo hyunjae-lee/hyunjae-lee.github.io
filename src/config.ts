@@ -79,7 +79,7 @@ const resumeEn = {
         },
         {
           period: '2020 — Jul 2025',
-          focus: 'Information Technology Team · Academic Systems',
+          focus: 'Information Development Team · Academic Systems',
           points: [
             'Served as a core working-level member of the ~USD 130M, 3-year Next-Generation Integrated Information System — deeply involved in designing the academic module (curriculum, course registration, classes, graduation) and driving verification, testing, and production deployment to a successful launch.',
             'Reviewed and modernized 1,400+ common and major-specific graduation requirements across departments (CS, EE, Mechanical, and more), re-basing complex rules onto the next-generation system and resolving policy–system mismatches.',
