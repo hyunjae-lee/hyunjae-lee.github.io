@@ -10,6 +10,7 @@ import { getCollection } from 'astro:content';
 import ProjectCard from './ProjectCard.astro';
 import SectionTitle from './SectionTitle.astro';
 import SectionRail from './SectionRail.astro';
+import { getHomeSections } from '../lib/homeSections';
 import { site, links, resume, avatar } from '../config';
 import { t, localizePath, type Lang } from '../i18n';
 
@@ -46,26 +47,17 @@ const resumeFiles = [
 // Put the visitor's language first.
 if (lang === 'en') resumeFiles.reverse();
 
-// Left-margin section navigation (wide screens only); mirrors the sections below.
-const railItems = [
-  { id: 'about', label: t(lang, 'section.about') },
-  featured.length > 0 && { id: 'work', label: t(lang, 'section.selected') },
-  { id: 'experience', label: t(lang, 'section.experience') },
-  r.now?.length && { id: 'now', label: t(lang, 'section.now') },
-  posts.length > 0 && { id: 'writing', label: t(lang, 'section.writing') },
-  { id: 'skills', label: t(lang, 'section.skills') },
-  { id: 'credentials', label: t(lang, 'section.credentials') },
-  { id: 'recognition', label: t(lang, 'rail.recognition') },
-  { id: 'education', label: t(lang, 'section.education') },
-  { id: 'contact', label: t(lang, 'rail.contact') },
-].filter(Boolean) as { id: string; label: string }[];
+// Section order (shared with the section navigation): numbering and alternating panels.
+const order = (await getHomeSections(lang)).map((x) => x.id);
+const num = (id: string) => String(order.indexOf(id) + 1).padStart(2, '0');
+const panel = (id: string) => (order.indexOf(id) % 2 === 1 ? 'section-panel' : '');
 
 const iconLink =
   'inline-flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 text-zinc-600 transition-colors hover:border-accent-500/60 hover:text-accent-600 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-accent-400';
 const bullets =
   'list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-zinc-600 marker:text-accent-500 dark:text-zinc-400';
 ---
-<SectionRail items={railItems} lang={lang} />
+<SectionRail lang={lang} variant="rail" />
 
 <!-- Hero -->
 <section aria-labelledby="hero-name" class="relative py-6 sm:py-8">
@@ -140,17 +132,17 @@ const bullets =
 </section>
 
 <!-- About -->
-<section id="about" tabindex="-1" aria-labelledby="h-about" class="mt-14">
-  <SectionTitle id="h-about">{t(lang, 'section.about')}</SectionTitle>
+<section id="about" tabindex="-1" aria-labelledby="h-about" class:list={["mt-14", panel('about')]}>
+  <SectionTitle id="h-about" num={num('about')}>{t(lang, 'section.about')}</SectionTitle>
   <p class="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400" set:html={r.summary} />
 </section>
 
 <!-- Selected work -->
 {
   featured.length > 0 && (
-    <section id="work" tabindex="-1" aria-labelledby="h-work" class="mt-16">
+    <section id="work" tabindex="-1" aria-labelledby="h-work" class:list={["mt-16", panel('work')]}>
       <div class="flex items-baseline justify-between gap-4">
-        <SectionTitle id="h-work">{t(lang, 'section.selected')}</SectionTitle>
+        <SectionTitle id="h-work" num={num('work')}>{t(lang, 'section.selected')}</SectionTitle>
         <a href={localizePath('/projects/', lang)} class="text-sm text-accent-600 transition-colors hover:text-accent-700 dark:text-accent-400">
           {t(lang, 'section.allProjects')}
         </a>
@@ -173,8 +165,8 @@ const bullets =
 }
 
 <!-- Experience -->
-<section id="experience" tabindex="-1" aria-labelledby="h-experience" class="mt-16">
-  <SectionTitle id="h-experience">{t(lang, 'section.experience')}</SectionTitle>
+<section id="experience" tabindex="-1" aria-labelledby="h-experience" class:list={["mt-16", panel('experience')]}>
+  <SectionTitle id="h-experience" num={num('experience')}>{t(lang, 'section.experience')}</SectionTitle>
   <ol class="mt-8 space-y-10">
     {
       r.experience.map((job) => (
@@ -219,8 +211,8 @@ const bullets =
 <!-- Now building -->
 {
   r.now && r.now.length > 0 && (
-    <section id="now" tabindex="-1" aria-labelledby="h-now" class="mt-16">
-      <SectionTitle id="h-now">{t(lang, 'section.now')}</SectionTitle>
+    <section id="now" tabindex="-1" aria-labelledby="h-now" class:list={["mt-16", panel('now')]}>
+      <SectionTitle id="h-now" num={num('now')}>{t(lang, 'section.now')}</SectionTitle>
       <ul class="mt-8 grid gap-4 sm:grid-cols-2">
         {r.now.map((n) => (
           <li class="rounded-xl border border-dashed border-zinc-200 p-5 dark:border-zinc-800">
@@ -236,9 +228,9 @@ const bullets =
 <!-- Recent writing -->
 {
   posts.length > 0 && (
-    <section id="writing" tabindex="-1" aria-labelledby="h-writing" class="no-print mt-16">
+    <section id="writing" tabindex="-1" aria-labelledby="h-writing" class:list={["no-print mt-16", panel('writing')]}>
       <div class="flex items-baseline justify-between gap-4">
-        <SectionTitle id="h-writing">{t(lang, 'section.writing')}</SectionTitle>
+        <SectionTitle id="h-writing" num={num('writing')}>{t(lang, 'section.writing')}</SectionTitle>
         <a href={localizePath('/blog/', lang)} class="text-sm text-accent-600 transition-colors hover:text-accent-700 dark:text-accent-400">
           {t(lang, 'section.allPosts')}
         </a>
@@ -262,8 +254,8 @@ const bullets =
 }
 
 <!-- Skills -->
-<section id="skills" tabindex="-1" aria-labelledby="h-skills" class="mt-16">
-  <SectionTitle id="h-skills">{t(lang, 'section.skills')}</SectionTitle>
+<section id="skills" tabindex="-1" aria-labelledby="h-skills" class:list={["mt-16", panel('skills')]}>
+  <SectionTitle id="h-skills" num={num('skills')}>{t(lang, 'section.skills')}</SectionTitle>
   <dl class="mt-8 grid gap-6 sm:grid-cols-2">
     {
       r.skills.map((s) => (
@@ -283,8 +275,8 @@ const bullets =
 </section>
 
 <!-- Credentials: certifications, training, languages -->
-<section id="credentials" tabindex="-1" aria-labelledby="h-credentials" class="mt-16">
-  <SectionTitle id="h-credentials">{t(lang, 'section.credentials')}</SectionTitle>
+<section id="credentials" tabindex="-1" aria-labelledby="h-credentials" class:list={["mt-16", panel('credentials')]}>
+  <SectionTitle id="h-credentials" num={num('credentials')}>{t(lang, 'section.credentials')}</SectionTitle>
   <div class="mt-8 grid gap-10 sm:grid-cols-2">
     <div>
       <h3 class="text-sm font-medium text-zinc-900 dark:text-zinc-100">{t(lang, 'section.certifications')}</h3>
@@ -360,12 +352,14 @@ const bullets =
 </section>
 
 <!-- Publications & honors -->
-<section id="recognition" tabindex="-1" aria-labelledby="h-recognition" class="mt-16 grid gap-10 sm:grid-cols-2">
+<section id="recognition" tabindex="-1" aria-labelledby="h-recognition" class:list={['mt-16', panel('recognition')]}>
+  <SectionTitle id="h-recognition" num={num('recognition')}>{t(lang, 'rail.recognition')}</SectionTitle>
+  <div class="mt-8 grid gap-10 sm:grid-cols-2">
   {
     publications.length > 0 && (
       <div>
-        <SectionTitle id="h-recognition">{t(lang, 'section.publications')}</SectionTitle>
-        <ul class="mt-8 space-y-5">
+        <h3 class="text-sm font-medium text-zinc-900 dark:text-zinc-100">{t(lang, 'section.publications')}</h3>
+        <ul class="mt-4 space-y-5">
           {publications.map((pub) => (
             <li>
               <p class="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">{pub.type}</p>
@@ -389,8 +383,8 @@ const bullets =
   {
     r.honors.length > 0 && (
       <div>
-        <SectionTitle id="h-honors">{t(lang, 'section.honors')}</SectionTitle>
-        <ul class="mt-8 space-y-4">
+        <h3 class="text-sm font-medium text-zinc-900 dark:text-zinc-100">{t(lang, 'section.honors')}</h3>
+        <ul class="mt-4 space-y-4">
           {r.honors.map((h) => (
             <li class="text-sm text-zinc-700 dark:text-zinc-300">
               <p>{h.text}</p>
@@ -433,11 +427,12 @@ const bullets =
       </div>
     )
   }
+  </div>
 </section>
 
 <!-- Education -->
-<section id="education" tabindex="-1" aria-labelledby="h-education" class="mt-16">
-  <SectionTitle id="h-education">{t(lang, 'section.education')}</SectionTitle>
+<section id="education" tabindex="-1" aria-labelledby="h-education" class:list={["mt-16", panel('education')]}>
+  <SectionTitle id="h-education" num={num('education')}>{t(lang, 'section.education')}</SectionTitle>
   <ul class="mt-8 space-y-4">
     {
       r.education.map((e) => (
@@ -473,6 +468,21 @@ const bullets =
 </section>
 
 <style>
+  /* Alternating tinted panels make section boundaries visible at a glance.
+     Negative inline margins keep text aligned with the unpanelled sections. */
+  .section-panel {
+    margin-inline: -1rem;
+    padding: 1.75rem 1rem;
+    border-radius: 1.25rem;
+    background: light-dark(var(--color-zinc-50), color-mix(in oklab, var(--color-zinc-900) 55%, transparent));
+    border: 1px solid light-dark(color-mix(in oklab, var(--color-zinc-200) 80%, transparent), var(--color-zinc-800));
+  }
+  @media (width >= 40rem) {
+    .section-panel {
+      margin-inline: -1.75rem;
+      padding: 2.25rem 1.75rem;
+    }
+  }
   /* Native disclosure for older training entries — no JavaScript. */
   .training-more summary::-webkit-details-marker {
     display: none;
