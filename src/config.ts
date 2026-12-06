@@ -67,8 +67,8 @@ const resumeEn = {
           points: [
             'Principal investigator of a staff research project on secure generative-AI adoption (completed; not deployed to production): built a research prototype of an institutional LLM guardrail gateway (8 outbound / 6 inbound inspection stages, RAG clearance control, canary tokens) mapped to the NIS N2SF AI architecture, and a 205-prompt evaluation set with a CI gate — missed attacks 30% → 0%, benign false blocks 2.6% → 0%, ~6 ms per inspection without a GPU.',
             'Ran the H2 2026 campus web vulnerability assessment under the MSIT plan: 100% coverage of mandated targets, closing the commercial scanner’s gaps with nuclei self-scans; delivered individual remediation guidance to owners of affected sites and tracked rescans.',
-            'Built campus-wide certificate automation (in production since May 2026): a one-command ACME installer, a self-updating agent, checks that the renewed certificate is the one actually being served, and DNS-01 validation for servers that can’t open port 80 — zero certificate expiries.',
-            'Designing SafeWeb, a self-service security portal (scan request, automatic ownership verification, offline Korean remediation reports, rescans), with a verifiable data boundary for AI-assisted development.',
+            'Built campus-wide certificate automation, SSL Manager (in production since May 2026), co-developed with a computing student as mentor in the School of Computing’s project course: a one-command ACME installer, a self-updating agent, checks that the renewed certificate is the one actually being served, and DNS-01 validation for servers that can’t open port 80 — zero certificate expiries; Grand Prize, MSIT 2026 Information Security Idea Contest.',
+            'Building SafeWeb, a self-service web security portal now piloting inside the security team: scan requests gated by address-range and ownership checks instead of approvals, rule-based Korean reports that never leave campus, fix-and-rescan closure, periodic-assessment replies, and SSL requests — with external AI off by default and a pseudonymization boundary for report polishing.',
             'Wrote threat-intelligence triage criteria for malicious-URL IoCs (graded evidence, verdicts separated from blocking scope), and turned the KISA critical-infrastructure guide into 47 remotely assessable server-baseline checks.',
             'Operate and tune the Web Application Firewall (WAF), balancing web-layer attack blocking against false positives.',
           ],
@@ -191,18 +191,17 @@ const resumeEn = {
   ],
 
   training: [
-    {
-      name: 'Local LLM Deployment and Practical Application',
-      issuer: 'Cyber Security Training Center (사이버안보훈련센터)',
-      date: 'Jun 2026',
-      hours: '21 hrs',
-    },
-    {
-      name: 'Security Review of Public IT Projects (정보화사업 보안성 검토)',
-      issuer: 'Cyber Security Training Center (사이버안보훈련센터)',
-      date: 'May 2026',
-      hours: '7 hrs',
-    },
+    { name: 'Local LLM Deployment and Practical Application', issuer: 'Cyber Security Training Center (사이버안보훈련센터)', date: 'Jun 2026', hours: '21 hrs' },
+    { name: 'Security Review of Public IT Projects', issuer: 'Cyber Security Training Center (사이버안보훈련센터)', date: 'May 2026', hours: '7 hrs' },
+    { name: 'Network Security Essentials', issuer: 'Multicampus', date: 'Mar 2026', hours: '34 hrs' },
+    { name: 'Information Security Essentials', issuer: 'Multicampus', date: 'Dec 2025', hours: '34 hrs' },
+    { name: 'Networking Fundamentals Through Projects', issuer: 'Multicampus', date: 'May 2025', hours: '34 hrs' },
+    { name: 'Building OpenAPI Services with Spring Framework', issuer: 'Multicampus', date: 'Jan 2024', hours: '34 hrs' },
+    { name: 'DBMS Theory and Practice', issuer: 'Multicampus', date: 'Jul 2023', hours: '34 hrs' },
+    { name: 'Practical SQL for Everyday Work', issuer: 'Multicampus', date: 'Feb 2023', hours: '35 hrs' },
+    { name: 'Docker and Kubernetes for DevOps', issuer: 'Multicampus', date: 'Apr 2022', hours: '34 hrs' },
+    { name: 'Java Web Project Workshop', issuer: 'Multicampus', date: 'Dec 2021', hours: '35 hrs' },
+    { name: 'JSP & Servlet Programming', issuer: 'Multicampus', date: 'Feb 2021', hours: '34 hrs' },
   ],
 
   languages: [
@@ -214,7 +213,13 @@ const resumeEn = {
 
   honors: [
     {
-      text: 'Special Commendation, KAIST — Next-Generation Integrated Information System (2025)',
+      text: 'Grand Prize (최우수상), 2026 Information Security Idea Contest — Ministry of Science and ICT (SSL Manager)',
+      link: 'https://kaist.ac.kr/news/html/news/?mode=V&mng_no=67970',
+      project: 'web-cert-automation',
+    },
+    {
+      text: 'President’s Commendation, KAIST 54th Anniversary — Next-Generation Integrated Information System (Feb 2025)',
+      image: '/awards/kaist-nextgen-commendation-2025.webp',
       project: 'kaist-next-gen-information-system',
     },
     {
@@ -291,8 +296,8 @@ const resumeKo: typeof resumeEn = {
           points: [
             '직원 현장연구 「생성형 AI 도입을 위한 보안 프레임워크 및 가드레일 실증 연구」 연구책임자(연구 프로젝트 완료, 기관 운영 환경 미적용) — 국가정보원 N2SF AI 연계체계에 대응하는 기관 전용 LLM 가드레일 게이트웨이 프로토타입(송신 8단계·수신 6단계, RAG 권한 통제, 카나리아 토큰)와 평가셋 205문항·배포 게이트를 구축하여 놓친 공격 30%→0%, 정상 질의 오차단 2.6%→0%, 검사당 약 6ms(GPU 없음)를 실증.',
             '2026 하반기 과기정통부 계획에 따른 교내 웹 취약점 정기 점검 운영 — 계획 대상 점검률 100%, 상용 스캐너 미점검분은 nuclei 자체점검으로 해소, 취약 사이트 담당자에게 개별 조치 안내 및 재점검 관리.',
-            '교내 인증서 자동화 체계 구축·운영(2026.05~) — 명령 한 줄로 설치하는 ACME 자동 발급·갱신, 스스로 업데이트하는 에이전트, 갱신된 인증서가 실제로 서비스되는지까지 확인하는 검증, 80번 포트를 열 수 없는 서버를 위한 DNS-01 인증 방식 설계. 인증서 만료 0건.',
-            '셀프서비스 웹 보안포털(SafeWeb) 설계 — 점검 신청, 서버 소유권 자동 확인, 외부 반출 없는 오프라인 한글 조치 리포트, 재점검 대조. AI 보조 개발에 검증 가능한 데이터 경계 적용.',
+            '교내 인증서 자동화 체계 SSL Manager 구축·운영(2026.05~) — 전산학부 〈전산학 프로젝트〉 수업 멘토로 학생과 공동 개발. 명령 한 줄로 설치하는 ACME 자동 발급·갱신, 스스로 업데이트하는 에이전트, 갱신된 인증서가 실제로 서비스되는지까지 확인하는 검증, 80번 포트를 열 수 없는 서버를 위한 DNS-01 인증 방식 설계. 인증서 만료 0건, 과기정통부 정보보호 아이디어 공모전 최우수상.',
+            '셀프서비스 웹 보안포털 SafeWeb 개발, 정보보안팀 내 시범 운영 — 승인 대신 기관 대역·소유권 확인으로 점검 신청, 교내를 벗어나지 않는 규칙 기반 한국어 결과서, 조치·재점검 자동 종결, 정기 점검 회신, SSL 신청. 외부 AI는 기본 꺼짐, 결과서 다듬기는 가명 처리 경계 안에서만.',
             '악성 URL IoC에 대한 위협 인텔리전스 판정 기준 수립(근거 등급화, 판정과 차단 범위 분리), KISA 주요정보통신기반시설 가이드를 원격 판정 가능한 서버 보안 기준 47개 항목으로 설계.',
             '웹 방화벽(WAF) 운영·튜닝 — 웹 계층 공격 차단과 오탐 최소화의 균형 유지.',
           ],
@@ -399,6 +404,15 @@ const resumeKo: typeof resumeEn = {
   training: [
     { name: '로컬 LLM 구축 및 실무 적용', issuer: '사이버안보훈련센터', date: '2026.06', hours: '21시간' },
     { name: '정보화사업 보안성 검토', issuer: '사이버안보훈련센터', date: '2026.05', hours: '7시간' },
+    { name: 'Network 보안 Essentials', issuer: '멀티캠퍼스', date: '2026.03', hours: '34시간' },
+    { name: '정보보호 기본 — Information Security Essentials', issuer: '멀티캠퍼스', date: '2025.12', hours: '34시간' },
+    { name: '프로젝트로 완성하는 쌩기초 네트워크', issuer: '멀티캠퍼스', date: '2025.05', hours: '34시간' },
+    { name: 'Spring Framework를 활용한 OpenAPI 서비스 개발', issuer: '멀티캠퍼스', date: '2024.01', hours: '34시간' },
+    { name: 'DBMS 이론과 실무 활용', issuer: '멀티캠퍼스', date: '2023.07', hours: '34시간' },
+    { name: '업무에 바로 쓰는 SQL 활용실습', issuer: '멀티캠퍼스', date: '2023.02', hours: '35시간' },
+    { name: 'DevOps를 위한 도커와 쿠버네티스', issuer: '멀티캠퍼스', date: '2022.04', hours: '34시간' },
+    { name: '원샷! Java Project — 웹 역량 강화(실습)', issuer: '멀티캠퍼스', date: '2021.12', hours: '35시간' },
+    { name: 'JSP & Servlet Programming', issuer: '멀티캠퍼스', date: '2021.02', hours: '34시간' },
   ],
 
   languages: [
@@ -410,7 +424,13 @@ const resumeKo: typeof resumeEn = {
 
   honors: [
     {
-      text: 'KAIST 특별표창 — 차세대 통합정보시스템 구축 (2025)',
+      text: '최우수상 — 과학기술정보통신부 2026년 정보보호 아이디어 공모전 (SSL Manager)',
+      link: 'https://kaist.ac.kr/news/html/news/?mode=V&mng_no=67970',
+      project: 'web-cert-automation',
+    },
+    {
+      text: 'KAIST 개교 54주년 총장 표창 — 차세대 통합정보시스템 구축 (2025.02)',
+      image: '/awards/kaist-nextgen-commendation-2025.webp',
       project: 'kaist-next-gen-information-system',
     },
     {
