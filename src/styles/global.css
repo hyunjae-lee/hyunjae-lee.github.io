@@ -77,6 +77,15 @@ body {
   view-transition-name: site-header;
 }
 
+/* In-page targets (home sections, article headings) clear the sticky header. */
+section[id],
+h2[id] {
+  scroll-margin-top: 5rem;
+}
+section[tabindex='-1']:focus {
+  outline: none;
+}
+
 /* Text wrapping (modern-web-guidance: improve-text-layout-and-legibility).
    Balance short headings only; prettify running text. */
 h1,
