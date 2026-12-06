@@ -79,7 +79,7 @@ const resumeEn = {
         },
         {
           period: '2020 — Jul 2025',
-          focus: 'Information Development Team · Academic Systems',
+          focus: 'Information Technology Team · Academic Systems',
           points: [
             'Served as a core working-level member of the ~USD 130M, 3-year Next-Generation Integrated Information System — deeply involved in designing the academic module (curriculum, course registration, classes, graduation) and driving verification, testing, and production deployment to a successful launch.',
             'Reviewed and modernized 1,400+ common and major-specific graduation requirements across departments (CS, EE, Mechanical, and more), re-basing complex rules onto the next-generation system and resolving policy–system mismatches.',
@@ -301,7 +301,7 @@ const resumeKo: typeof resumeEn = {
         },
         {
           period: '2020 — 2025.07',
-          focus: '정보개발팀 · 학사 시스템',
+          focus: '정보전산팀 · 학사 시스템',
           points: [
             '약 USD 130M 규모, 3년간 진행된 차세대 통합정보시스템의 핵심 실무자로서 학사 모듈(교과과정·수강신청·수업·졸업) 설계에 깊이 관여하고, 검증·테스트·운영 배포까지 성공적으로 완수.',
             '전산·전기전자·기계 등 여러 학과의 공통·전공 졸업요건 1,400건 이상을 검토·현행화하여 차세대 시스템에 재정비하고, 오랜 제도–시스템 불일치를 해소.',

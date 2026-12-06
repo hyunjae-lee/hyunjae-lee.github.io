@@ -67,7 +67,7 @@ const content = {
             ],
           },
           {
-            label: '정보개발팀 · 학사 시스템', period: '2020 — 2025.07',
+            label: '정보전산팀 · 학사 시스템', period: '2020 — 2025.07',
             points: [
               '약 USD 130M·3년 <b>차세대 통합정보시스템</b> 학사 모듈 핵심 실무 — 졸업요건 1,400건 이상 현행화, 전환기 졸업 2,000명 이상 무중단 처리(KAIST 총장 표창).',
               '학사 모듈 <b>보안·개인정보 보호</b> — 역할별 권한·접근통제 설계, 개인정보 암호화·마스킹, 개인정보 영향평가·접속기록 반영, 오픈 전 취약점 조치·시큐어코딩.',
@@ -127,7 +127,7 @@ const content = {
             ],
           },
           {
-            label: 'Information Development Team · Academic Systems', period: '2020 — Jul 2025',
+            label: 'Information Technology Team · Academic Systems', period: '2020 — Jul 2025',
             points: [
               'Core member of a ~USD 130M, 3-year <b>next-generation information system</b>: modernized 1,400+ graduation rules; 2,000+ graduations processed through the cutover without disruption (KAIST President’s Commendation).',
               'Built in <b>security and privacy</b>: role-based access control, encryption and masking of personal data, privacy-impact-assessment and access-logging requirements, pre-launch vulnerability fixes and secure coding.',
