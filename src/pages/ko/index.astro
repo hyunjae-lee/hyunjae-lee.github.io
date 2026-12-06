@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionRail from '../../components/SectionRail.astro';
 import Resume from '../../components/Resume.astro';
 ---
 <BaseLayout lang="ko">
+  <SectionRail slot="subnav" lang="ko" variant="bar" />
   <Resume lang="ko" />
 </BaseLayout>

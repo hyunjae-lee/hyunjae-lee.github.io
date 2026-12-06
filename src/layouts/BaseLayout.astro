@@ -107,7 +107,9 @@ const personJsonLd = {
     >
       {t(lang, 'a11y.skip')}
     </a>
-    <Header lang={lang} />
+    <Header lang={lang}>
+      <slot name="subnav" />
+    </Header>
     <main id="main" class="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
       <slot />
     </main>
