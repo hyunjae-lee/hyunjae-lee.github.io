@@ -206,6 +206,10 @@ const resumeEn = {
 
   honors: [
     {
+      text: 'Ministerial Commendation for Information Security, Minister of Science and ICT (Dec 2026)',
+      image: '/awards/msit-infosec-commendation-2026.webp',
+    },
+    {
       text: 'Grand Prize (최우수상), 2026 Information Security Idea Contest — Ministry of Science and ICT (SSL Manager)',
       link: 'https://kaist.ac.kr/news/html/news/?mode=V&mng_no=67970',
       project: 'web-cert-automation',
@@ -409,6 +413,10 @@ const resumeKo: typeof resumeEn = {
   ],
 
   honors: [
+    {
+      text: '과학기술정보통신부 장관 표창 — 정보보호 강화 유공 (2026.12)',
+      image: '/awards/msit-infosec-commendation-2026.webp',
+    },
     {
       text: '최우수상 — 과학기술정보통신부 2026년 정보보호 아이디어 공모전 (SSL Manager)',
       link: 'https://kaist.ac.kr/news/html/news/?mode=V&mng_no=67970',
