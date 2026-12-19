@@ -9,13 +9,11 @@ import { t, type Lang } from '../i18n';
 export async function getHomeSections(lang: Lang) {
   const projects = await getCollection(lang === 'ko' ? 'projectsKo' : 'projects');
   const hasWork = projects.some((p) => !p.data.draft && p.data.featured);
-  const hasPosts = (await getCollection('blog')).some((p) => !p.data.draft);
 
   return [
     { id: 'about', label: t(lang, 'section.about') },
     hasWork && { id: 'work', label: t(lang, 'section.selected') },
     { id: 'experience', label: t(lang, 'section.experience') },
-    hasPosts && { id: 'writing', label: t(lang, 'section.writing') },
     { id: 'skills', label: t(lang, 'section.skills') },
     { id: 'credentials', label: t(lang, 'section.credentials') },
     { id: 'recognition', label: t(lang, 'rail.recognition') },

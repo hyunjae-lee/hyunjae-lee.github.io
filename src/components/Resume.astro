@@ -2,7 +2,7 @@
 /**
  * Home page (resume). Section order is built for a reader with 30 seconds:
  *   hero → about → selected work → experience →
- *   now building → recent writing → skills → credentials → publications/honors →
+ *   skills → credentials → publications/honors →
  *   education → contact.
  * Every section is a labelled landmark (aria-labelledby → its <h2>).
  */
@@ -27,14 +27,6 @@ const featured = (await getCollection(collection))
   .filter((p) => !p.data.draft && p.data.featured)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
-
-// Recent writing: posts in any language, linked to the locale they were written in.
-const posts = (await getCollection('blog'))
-  .filter((p) => !p.data.draft)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
-const fmtDate = (d: Date) =>
-  new Date(d).toLocaleDateString(lang === 'ko' ? 'ko-KR' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 
 const publications = r.publications ?? [];
 const training = r.training ?? [];
@@ -211,34 +203,6 @@ const bullets =
   </ol>
 </section>
 
-<!-- Recent writing -->
-{
-  posts.length > 0 && (
-    <section id="writing" tabindex="-1" aria-labelledby="h-writing" class:list={["no-print mt-16", panel('writing')]}>
-      <div class="flex items-baseline justify-between gap-4">
-        <SectionTitle id="h-writing" num={num('writing')}>{t(lang, 'section.writing')}</SectionTitle>
-        <a href={localizePath('/blog/', lang)} class="text-sm text-accent-600 transition-colors hover:text-accent-700 dark:text-accent-400">
-          {t(lang, 'section.allPosts')}
-        </a>
-      </div>
-      <ol class="mt-6 divide-y divide-zinc-100 dark:divide-zinc-900">
-        {posts.map((p) => (
-          <li class="py-4">
-            <a href={localizePath(`/blog/${p.id}/`, p.data.lang)} hreflang={p.data.lang} class="group grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
-              <time datetime={p.data.pubDate.toISOString()} class="text-sm text-zinc-500 dark:text-zinc-400">
-                {fmtDate(p.data.pubDate)}
-              </time>
-              <span class="font-medium text-zinc-900 transition-colors group-hover:text-accent-600 dark:text-zinc-100 dark:group-hover:text-accent-400" lang={p.data.lang}>
-                {p.data.title}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </section>
-  )
-}
-
 <!-- Skills -->
 <section id="skills" tabindex="-1" aria-labelledby="h-skills" class:list={["mt-16", panel('skills')]}>
   <SectionTitle id="h-skills" num={num('skills')}>{t(lang, 'section.skills')}</SectionTitle>
@@ -377,7 +341,14 @@ const bullets =
         <ul class="mt-4 space-y-4">
           {r.honors.map((h) => (
             <li class="text-sm text-zinc-700 dark:text-zinc-300">
-              <p>{h.text}</p>
+              {h.badge ? (
+                <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span class="rounded-full bg-accent-500/10 px-2 py-0.5 text-xs font-semibold text-accent-600 dark:text-accent-400">{h.badge}</span>
+                  <span class="font-medium text-zinc-900 dark:text-zinc-100">{h.text}</span>
+                </p>
+              ) : (
+                <p>{h.text}</p>
+              )}
               {(h.image || h.project || h.link) && (
                 <p class="no-print mt-1 flex flex-wrap gap-x-4 gap-y-1">
                   {h.link && (
@@ -395,7 +366,7 @@ const bullets =
                       type="button"
                       class="text-xs font-medium text-accent-600 underline-offset-2 hover:underline dark:text-accent-400"
                       data-image-dialog={h.image}
-                      data-caption={h.text}
+                      data-caption={[h.badge, h.text].filter(Boolean).join(' · ')}
                       data-mode="fit"
                     >
                       {t(lang, 'action.viewCertificate')}
