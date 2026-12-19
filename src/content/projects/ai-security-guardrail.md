@@ -1,6 +1,6 @@
 ---
-title: An Institutional Gateway in Front of Generative AI — A Guardrail Research Project
-description: Designed and built a gateway that lets the institution inspect what members send to external generative AI and what comes back, then validated it on a 205-prompt university-admin evaluation set, as a completed research project (not deployed to the institution's production environment). Missed attacks 30%→0%, benign false blocks 2.6%→0%, ~6 ms per inspection. Maps to the AI integration architecture in Korea's N2SF.
+title: A Guardrail Gateway for Generative AI (Research Project)
+description: A gateway that lets the institution check what staff send to external AI services and what comes back, tested with 205 evaluation prompts. The first run missed 30% of attacks. After fixing the Korean-language handling, it missed none and blocked no normal prompts, at about 6 ms per check. Finished as research and not deployed to production.
 date: 2026-10-30
 tags: [AI Security, LLM, Prompt Injection, Guardrails, RAG, Red Teaming, N2SF, OWASP LLM Top 10, Python]
 repo: https://github.com/hyunjae-lee/AI-Security-Guardrail

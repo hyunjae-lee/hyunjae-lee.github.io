@@ -1,6 +1,6 @@
 ---
-title: SafeWeb — A Security Portal Where Site Owners Scan and Fix Their Own Sites
-description: A self-service portal where campus website owners handle everything themselves — scan requests, Korean reports, fixes and rescans, periodic-assessment replies, SSL certificates, and source-code scans. Verification instead of approval, and data that never leaves campus. (Piloting inside the security team)
+title: "SafeWeb: A Portal Where Site Owners Scan and Fix Their Own Sites"
+description: Campus site owners request a scan, read the report in Korean, fix and rescan, reply to periodic assessments, request SSL certificates, and run source-code scans in one place. I started it to replace the back-and-forth over email and spreadsheets. It is piloting inside the security team.
 date: 2026-12-04
 tags: [Web Vulnerability Assessment, Self-Service, Data Sovereignty, AI Governance, nuclei, Python]
 status: in-progress

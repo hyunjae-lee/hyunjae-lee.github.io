@@ -1,6 +1,6 @@
 ---
-title: One Command to HTTPS — Automating Public TLS Across a University
-description: One command installs automatic Let's Encrypt issuance and renewal on web servers run by departments, labs, and clubs — and, along the way, a weekly view of each server's security posture. In production since May 2026 with zero expired certificates; Grand Prize in the MSIT Information Security Idea Contest.
+title: "One Command to HTTPS: Certificate Automation for Campus Web Servers"
+description: "One command installs automatic Let's Encrypt issuance and renewal on web servers run by departments, labs, and clubs. Built with a student in a School of Computing course and in production since May 2026. No certificate has expired so far, and it won the Grand Prize in the MSIT Information Security Idea Contest."
 date: 2026-07-01
 tags: [TLS, Let's Encrypt, ACME, DNS-01, Automation, DevSecOps, Award]
 featured: true
