@@ -127,12 +127,6 @@ export const ui: Record<Lang, Record<string, string>> = {
   },
 };
 
-export const navItems = [
-  { key: 'nav.home', path: '/' },
-  { key: 'nav.projects', path: '/projects/' },
-  { key: 'nav.blog', path: '/blog/' },
-];
-
 export function t(lang: Lang, key: string): string {
   return ui[lang][key] ?? ui.en[key] ?? key;
 }
